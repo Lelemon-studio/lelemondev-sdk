@@ -16,7 +16,7 @@
   "excludeInternal": true,
   "githubPages": true,
   "navigationLinks": {
-    "GitHub": "https://github.com/lelemondev/lelemondev-sdk",
+    "GitHub": "https://github.com/Lelemon-studio/lelemondev-sdk",
     "npm": "https://www.npmjs.com/package/@lelemondev/sdk"
   },
   "hideGenerator": true,

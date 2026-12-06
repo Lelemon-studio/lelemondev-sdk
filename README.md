@@ -1,7 +1,7 @@
 # @lelemondev/sdk
 
 [![npm version](https://img.shields.io/npm/v/@lelemondev/sdk.svg)](https://www.npmjs.com/package/@lelemondev/sdk)
-[![CI](https://github.com/lelemondev/lelemondev-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/lelemondev/lelemondev-sdk/actions/workflows/ci.yml)
+[![CI](https://github.com/Lelemon-studio/lelemondev-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/Lelemon-studio/lelemondev-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Automatic LLM observability for Node.js. Wrap your client, everything is traced.
@@ -9,8 +9,8 @@ Automatic LLM observability for Node.js. Wrap your client, everything is traced.
 ## LLM Agent Docs
 
 ```
-https://lelemondev.github.io/lelemondev-sdk/llms.txt
-https://lelemondev.github.io/lelemondev-sdk/llms-full.txt
+https://lelemon-studio.github.io/lelemondev-sdk/llms.txt
+https://lelemon-studio.github.io/lelemondev-sdk/llms-full.txt
 ```
 
 ## Features
