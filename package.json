@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lelemondev/lelemondev-sdk.git"
+    "url": "git+https://github.com/Lelemon-studio/lelemondev-sdk.git"
   },
   "homepage": "https://lelemon.dev",
   "bugs": {
-    "url": "https://github.com/lelemondev/lelemondev-sdk/issues"
+    "url": "https://github.com/Lelemon-studio/lelemondev-sdk/issues"
   },
   "keywords": [
     "llm",

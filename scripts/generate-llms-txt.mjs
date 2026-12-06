@@ -21,7 +21,7 @@ const PROVIDERS_DIR = join(ROOT, 'src', 'providers');
 
 const PACKAGE = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
 const VERSION = PACKAGE.version;
-const DOCS_BASE_URL = 'https://lelemondev.github.io/lelemondev-sdk';
+const DOCS_BASE_URL = 'https://lelemon-studio.github.io/lelemondev-sdk';
 
 // Files to skip when scanning providers
 const SKIP_FILES = ['base.ts', 'index.ts'];
@@ -127,7 +127,7 @@ function generateLlmsTxt(providers) {
 
 - [Full Documentation](${DOCS_BASE_URL}/llms-full.txt): Complete SDK documentation in a single file
 - [API Reference](${DOCS_BASE_URL}): TypeDoc generated API reference
-- [GitHub Repository](https://github.com/lelemondev/lelemondev-sdk): Source code and issues
+- [GitHub Repository](https://github.com/Lelemon-studio/lelemondev-sdk): Source code and issues
 - [npm Package](https://www.npmjs.com/package/@lelemondev/sdk): Package installation
 
 ## Quick Start
