@@ -1,6 +1,6 @@
-# @lelemondev/sdk
+# @lelemon-ai/trace
 
-[![npm version](https://img.shields.io/npm/v/@lelemondev/sdk.svg)](https://www.npmjs.com/package/@lelemondev/sdk)
+[![npm version](https://img.shields.io/npm/v/@lelemon-ai/trace.svg)](https://www.npmjs.com/package/@lelemon-ai/trace)
 [![CI](https://github.com/Lelemon-studio/lelemondev-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/Lelemon-studio/lelemondev-sdk/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -25,13 +25,13 @@ https://lelemon-studio.github.io/lelemondev-sdk/llms-full.txt
 ## Installation
 
 ```bash
-npm install @lelemondev/sdk
+npm install @lelemon-ai/trace
 ```
 
 ## Quick Start
 
 ```typescript
-import { init, observe } from '@lelemondev/sdk/openai';
+import { init, observe } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -55,7 +55,7 @@ The difference between messy traces and clear, actionable ones comes down to thr
 Without `trace()`, each LLM call shows up as an isolated entry. With it, you get a hierarchical view that shows exactly what happened and why.
 
 ```typescript
-import { init, observe, trace, span, flush } from '@lelemondev/sdk/openai';
+import { init, observe, trace, span, flush } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -101,7 +101,7 @@ const openai = observe(new OpenAI(), {
 LLM calls are traced automatically, but your pipeline probably does more: vector search, tool calls, reranking, guardrails. Use `span()` to capture these so the full picture shows up in the dashboard.
 
 ```typescript
-import { trace, span } from '@lelemondev/sdk/openai';
+import { trace, span } from '@lelemon-ai/trace/openai';
 
 await trace('rag-pipeline', async () => {
   // Capture vector search as a retrieval span
@@ -158,7 +158,7 @@ span({ type: 'tool', name: 'get-weather-forecast' });
 Here's a complete example combining all the best practices — this is what we recommend as the starting point for any production app:
 
 ```typescript
-import { init, observe, trace, span, flush } from '@lelemondev/sdk/openai';
+import { init, observe, trace, span, flush } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 // 1. Initialize once at app startup
@@ -220,22 +220,22 @@ Each provider has its own entry point for optimal bundle size:
 
 ```typescript
 // OpenAI
-import { init, observe, flush } from '@lelemondev/sdk/openai';
+import { init, observe, flush } from '@lelemon-ai/trace/openai';
 
 // Anthropic
-import { init, observe, flush } from '@lelemondev/sdk/anthropic';
+import { init, observe, flush } from '@lelemon-ai/trace/anthropic';
 
 // AWS Bedrock
-import { init, observe, flush } from '@lelemondev/sdk/bedrock';
+import { init, observe, flush } from '@lelemon-ai/trace/bedrock';
 
 // Google Gemini (supports both @google/genai and @google/generative-ai)
-import { init, observe, flush } from '@lelemondev/sdk/gemini';
+import { init, observe, flush } from '@lelemon-ai/trace/gemini';
 
 // Google GenAI (dedicated entry point for @google/genai)
-import { init, observe, flush } from '@lelemondev/sdk/google-genai';
+import { init, observe, flush } from '@lelemon-ai/trace/google-genai';
 
 // OpenRouter
-import { init, observe, flush } from '@lelemondev/sdk/openrouter';
+import { init, observe, flush } from '@lelemon-ai/trace/openrouter';
 ```
 
 ## Supported Providers
@@ -254,7 +254,7 @@ import { init, observe, flush } from '@lelemondev/sdk/openrouter';
 [OpenRouter](https://openrouter.ai) provides unified access to 400+ models from OpenAI, Anthropic, Google, Meta, Mistral, and more through a single API.
 
 ```typescript
-import { init, observe } from '@lelemondev/sdk/openrouter';
+import { init, observe } from '@lelemon-ai/trace/openrouter';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -289,7 +289,7 @@ npm install @google/genai
 ```
 
 ```typescript
-import { init, observe, flush } from '@lelemondev/sdk/google-genai';
+import { init, observe, flush } from '@lelemon-ai/trace/google-genai';
 import { GoogleGenAI } from '@google/genai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -358,7 +358,7 @@ if (response.functionCalls) {
 Still supported but not recommended for new projects:
 
 ```typescript
-import { init, observe, flush } from '@lelemondev/sdk/gemini';
+import { init, observe, flush } from '@lelemon-ai/trace/gemini';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -379,7 +379,7 @@ await flush();
 Both SDKs work with the generic entry point too:
 
 ```typescript
-import { init, observe } from '@lelemondev/sdk';
+import { init, observe } from '@lelemon-ai/trace';
 import { GoogleGenAI } from '@google/genai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -397,7 +397,7 @@ The SDK works with **any Node.js application**. Framework integrations are optio
 For long-running processes, the SDK auto-flushes every second (configurable via `flushIntervalMs`):
 
 ```typescript
-import { init, observe } from '@lelemondev/sdk/openai';
+import { init, observe } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -422,7 +422,7 @@ async function handleRequest(userId: string, message: string) {
 For scripts or serverless functions, call `flush()` before the process exits:
 
 ```typescript
-import { init, observe, flush } from '@lelemondev/sdk/openai';
+import { init, observe, flush } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -447,7 +447,7 @@ main();
 
 ```typescript
 import http from 'http';
-import { init, observe, flush } from '@lelemondev/sdk/openai';
+import { init, observe, flush } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -497,8 +497,8 @@ Framework integrations automate the `flush()` call so you don't have to think ab
 
 ```typescript
 // app/api/chat/route.ts
-import { init, observe } from '@lelemondev/sdk/openai';
-import { withObserve } from '@lelemondev/sdk/next';
+import { init, observe } from '@lelemon-ai/trace/openai';
+import { withObserve } from '@lelemon-ai/trace/next';
 import { after } from 'next/server';
 import OpenAI from 'openai';
 
@@ -522,8 +522,8 @@ export const POST = withObserve(
 
 ```typescript
 import express from 'express';
-import { init, observe } from '@lelemondev/sdk/openai';
-import { createMiddleware } from '@lelemondev/sdk/express';
+import { init, observe } from '@lelemon-ai/trace/openai';
+import { createMiddleware } from '@lelemon-ai/trace/express';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -544,8 +544,8 @@ app.post('/chat', async (req, res) => {
 ### AWS Lambda
 
 ```typescript
-import { init, observe } from '@lelemondev/sdk/openai';
-import { withObserve } from '@lelemondev/sdk/lambda';
+import { init, observe } from '@lelemon-ai/trace/openai';
+import { withObserve } from '@lelemon-ai/trace/lambda';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -568,8 +568,8 @@ export const handler = withObserve(async (event) => {
 
 ```typescript
 import { Hono } from 'hono';
-import { init, observe } from '@lelemondev/sdk/openai';
-import { createMiddleware } from '@lelemondev/sdk/hono';
+import { init, observe } from '@lelemon-ai/trace/openai';
+import { createMiddleware } from '@lelemon-ai/trace/hono';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -701,7 +701,7 @@ await flush();
 Check if tracing is enabled (useful for conditional logic).
 
 ```typescript
-import { isEnabled } from '@lelemondev/sdk/openai';
+import { isEnabled } from '@lelemon-ai/trace/openai';
 
 if (isEnabled()) {
   console.log('Tracing is active');
@@ -713,7 +713,7 @@ if (isEnabled()) {
 Group multiple LLM calls under a single trace. Useful for agents, RAG pipelines, and multi-step workflows.
 
 ```typescript
-import { trace, span } from '@lelemondev/sdk/openai';
+import { trace, span } from '@lelemon-ai/trace/openai';
 
 // Simple usage
 await trace('sales-agent', async () => {
@@ -740,7 +740,7 @@ await trace({
 Manually capture a span for non-LLM operations (retrieval, embedding, tool calls). Must be called within a `trace()` block.
 
 ```typescript
-import { trace, span } from '@lelemondev/sdk/openai';
+import { trace, span } from '@lelemon-ai/trace/openai';
 
 await trace('rag-pipeline', async () => {
   // Capture a retrieval span
@@ -766,7 +766,7 @@ await trace('rag-pipeline', async () => {
 Lower-level API for manual span capture. Works both inside and outside `trace()` blocks. Inside a trace the span takes the trace's session and user; outside one, pass them in `context`.
 
 ```typescript
-import { captureSpan } from '@lelemondev/sdk/openai';
+import { captureSpan } from '@lelemon-ai/trace/openai';
 
 captureSpan({
   type: 'tool',
@@ -784,7 +784,7 @@ captureSpan({
 Get the current trace context (useful for advanced scenarios).
 
 ```typescript
-import { getTraceContext } from '@lelemondev/sdk/openai';
+import { getTraceContext } from '@lelemon-ai/trace/openai';
 
 const ctx = getTraceContext();
 if (ctx) {
@@ -878,10 +878,10 @@ app.post('/chat', async (req, res) => {
 
 When you have multiple LLM clients or make calls from different places, use `createObserve()` to avoid repeating context.
 
-> **Note:** `createObserve` is imported from the generic `@lelemondev/sdk` entry point (not provider-specific) because it works with any provider.
+> **Note:** `createObserve` is imported from the generic `@lelemon-ai/trace` entry point (not provider-specific) because it works with any provider.
 
 ```typescript
-import { init, createObserve } from '@lelemondev/sdk';
+import { init, createObserve } from '@lelemon-ai/trace';
 import OpenAI from 'openai';
 import { GoogleGenAI } from '@google/genai';
 import { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
@@ -910,7 +910,7 @@ await ai.models.generateContent({ model: 'gemini-2.5-flash', contents: '...' });
 Set up user context once, use it everywhere:
 
 ```typescript
-import { init, createObserve } from '@lelemondev/sdk';
+import { init, createObserve } from '@lelemon-ai/trace';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
 
@@ -942,7 +942,7 @@ app.post('/summarize', async (req, res) => {
 ### Multi-tenant Application
 
 ```typescript
-import { observe } from '@lelemondev/sdk/openai';
+import { observe } from '@lelemon-ai/trace/openai';
 
 app.post('/api/:tenantId/chat', async (req, res) => {
   const openai = observe(new OpenAI(), {
@@ -966,7 +966,7 @@ When your application spans multiple services (REST API, WebSocket server, backg
 ```typescript
 // Shared utility for creating observe context
 // utils/observe-context.ts
-import { init, createObserve } from '@lelemondev/sdk';
+import { init, createObserve } from '@lelemon-ai/trace';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
 

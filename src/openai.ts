@@ -3,7 +3,7 @@
  *
  * @example
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/openai';
+ * import { init, observe, flush } from '@lelemon-ai/trace/openai';
  * import OpenAI from 'openai';
  *
  * init({ apiKey: process.env.LELEMON_API_KEY });
@@ -45,7 +45,7 @@ export function observe<T>(client: T, options?: ObserveOptions): T {
   }
 
   if (!openai.canHandle(client)) {
-    warn('Client is not an OpenAI client. Use @lelemondev/sdk/openai only with OpenAI SDK.');
+    warn('Client is not an OpenAI client. Use @lelemon-ai/trace/openai only with OpenAI SDK.');
     return client;
   }
 

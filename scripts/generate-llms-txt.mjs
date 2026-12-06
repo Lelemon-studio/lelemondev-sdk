@@ -119,7 +119,7 @@ function formatDisplayName(slug) {
 function generateLlmsTxt(providers) {
   const providerList = [...new Set(providers.map(p => p.displayName))].join(', ');
 
-  return `# @lelemondev/sdk
+  return `# @lelemon-ai/trace
 
 > Automatic LLM observability SDK for Node.js. Wrap your ${providerList} client with \`observe()\`, and all calls are traced automatically. Zero config, type-safe, with built-in support for Next.js, Express, AWS Lambda, and Hono.
 
@@ -128,13 +128,13 @@ function generateLlmsTxt(providers) {
 - [Full Documentation](${DOCS_BASE_URL}/llms-full.txt): Complete SDK documentation in a single file
 - [API Reference](${DOCS_BASE_URL}): TypeDoc generated API reference
 - [GitHub Repository](https://github.com/Lelemon-studio/lelemondev-sdk): Source code and issues
-- [npm Package](https://www.npmjs.com/package/@lelemondev/sdk): Package installation
+- [npm Package](https://www.npmjs.com/package/@lelemon-ai/trace): Package installation
 
 ## Quick Start
 
 \`\`\`typescript
 // Import from provider-specific entry point for smaller bundle size
-import { init, observe } from '@lelemondev/sdk/openai';
+import { init, observe } from '@lelemon-ai/trace/openai';
 import OpenAI from 'openai';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
@@ -150,7 +150,7 @@ const response = await openai.chat.completions.create({
 
 Each provider has its own entry point for optimal bundle size:
 
-${providers.map(p => `- \`@lelemondev/sdk/${p.filename}\` - ${p.displayName}`).join('\n')}
+${providers.map(p => `- \`@lelemon-ai/trace/${p.filename}\` - ${p.displayName}`).join('\n')}
 
 ## Supported Providers
 
@@ -166,7 +166,7 @@ ${providers.map(p => `- **${p.displayName}**: ${p.methods.join(', ') || 'All met
 - **getTraceContext()**: Get current trace context
 - **flush()**: Manually flush pending traces (required in serverless)
 - **isEnabled()**: Check if tracing is enabled
-- **createObserve()**: Create a scoped observe function with preset context (import from \`@lelemondev/sdk\`)
+- **createObserve()**: Create a scoped observe function with preset context (import from \`@lelemon-ai/trace\`)
 - **Framework integrations**: Auto-flush middleware for Next.js, Express, Lambda, Hono
 
 ## Version
@@ -190,11 +190,11 @@ function generateLlmsFullTxt(providers) {
   // Generate provider table
   const providerTable = generateProviderTable(providers);
 
-  return `# @lelemondev/sdk - Complete Documentation
+  return `# @lelemon-ai/trace - Complete Documentation
 
 > Automatic LLM observability SDK for Node.js. Version ${VERSION}.
 
-This document contains the complete documentation for @lelemondev/sdk, optimized for LLM consumption.
+This document contains the complete documentation for @lelemon-ai/trace, optimized for LLM consumption.
 
 ---
 
@@ -212,7 +212,7 @@ ${providers.map(p => generateProviderSection(p)).join('\n\n')}
 
 # Framework Integration Details
 
-## Next.js Integration (@lelemondev/sdk/next)
+## Next.js Integration (@lelemon-ai/trace/next)
 
 The Next.js integration provides automatic trace flushing for App Router handlers.
 
@@ -245,7 +245,7 @@ export const POST = withObserve(handler, { waitUntil });
 
 ---
 
-## AWS Lambda Integration (@lelemondev/sdk/lambda)
+## AWS Lambda Integration (@lelemon-ai/trace/lambda)
 
 The Lambda integration ensures traces are flushed before the container freezes.
 
@@ -261,7 +261,7 @@ The Lambda integration ensures traces are flushed before the container freezes.
 ### Usage
 
 \`\`\`typescript
-import { withObserve } from '@lelemondev/sdk/lambda';
+import { withObserve } from '@lelemon-ai/trace/lambda';
 
 export const handler = withObserve(async (event, context) => {
   // Your handler code
@@ -271,7 +271,7 @@ export const handler = withObserve(async (event, context) => {
 
 ---
 
-## Express Integration (@lelemondev/sdk/express)
+## Express Integration (@lelemon-ai/trace/express)
 
 The Express integration provides middleware that flushes traces when the response finishes.
 
@@ -289,7 +289,7 @@ The Express integration provides middleware that flushes traces when the respons
 
 \`\`\`typescript
 import express from 'express';
-import { createMiddleware } from '@lelemondev/sdk/express';
+import { createMiddleware } from '@lelemon-ai/trace/express';
 
 const app = express();
 app.use(createMiddleware()); // Global middleware
@@ -300,7 +300,7 @@ app.post('/chat', createMiddleware(), handler);
 
 ---
 
-## Hono Integration (@lelemondev/sdk/hono)
+## Hono Integration (@lelemon-ai/trace/hono)
 
 The Hono integration works across all Hono runtimes (Cloudflare Workers, Deno, Bun, Node.js).
 
@@ -323,7 +323,7 @@ The Hono integration works across all Hono runtimes (Cloudflare Workers, Deno, B
 
 \`\`\`typescript
 import { Hono } from 'hono';
-import { createMiddleware } from '@lelemondev/sdk/hono';
+import { createMiddleware } from '@lelemon-ai/trace/hono';
 
 const app = new Hono();
 app.use(createMiddleware());
@@ -459,7 +459,7 @@ Get the current trace context (useful for advanced scenarios).
 
 ### createObserve(defaultOptions)
 
-Create a scoped observe function with preset context. Import from \`@lelemondev/sdk\` (not provider-specific).
+Create a scoped observe function with preset context. Import from \`@lelemon-ai/trace\` (not provider-specific).
 
 **Parameters:**
 - \`defaultOptions\`: ObserveOptions to apply to all observe calls
@@ -472,7 +472,7 @@ Create a scoped observe function with preset context. Import from \`@lelemondev/
 
 **Example:**
 \`\`\`typescript
-import { init, createObserve } from '@lelemondev/sdk';
+import { init, createObserve } from '@lelemon-ai/trace';
 
 init({ apiKey: process.env.LELEMON_API_KEY });
 
@@ -520,7 +520,7 @@ Each LLM call automatically captures:
 The SDK is fully typed and preserves your client's original types:
 
 \`\`\`typescript
-import { observe, type ObserveOptions, type LelemonConfig } from '@lelemondev/sdk/openai';
+import { observe, type ObserveOptions, type LelemonConfig } from '@lelemon-ai/trace/openai';
 
 // Client type is preserved
 const openai = observe(new OpenAI()); // type: OpenAI

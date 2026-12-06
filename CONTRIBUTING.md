@@ -1,4 +1,4 @@
-# Contributing to @lelemondev/sdk
+# Contributing to @lelemon-ai/trace
 
 ## Branching Strategy
 

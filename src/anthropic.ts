@@ -3,7 +3,7 @@
  *
  * @example
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/anthropic';
+ * import { init, observe, flush } from '@lelemon-ai/trace/anthropic';
  * import Anthropic from '@anthropic-ai/sdk';
  *
  * init({ apiKey: process.env.LELEMON_API_KEY });
@@ -45,7 +45,7 @@ export function observe<T>(client: T, options?: ObserveOptions): T {
   }
 
   if (!anthropic.canHandle(client)) {
-    warn('Client is not an Anthropic client. Use @lelemondev/sdk/anthropic only with Anthropic SDK.');
+    warn('Client is not an Anthropic client. Use @lelemon-ai/trace/anthropic only with Anthropic SDK.');
     return client;
   }
 

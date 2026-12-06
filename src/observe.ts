@@ -26,7 +26,7 @@ import { clientWrapped, warn, debug } from './core/logger';
  * @returns The wrapped client with the same type
  *
  * @example
- * import { observe } from '@lelemondev/sdk';
+ * import { observe } from '@lelemon-ai/trace';
  * import OpenAI from 'openai';
  *
  * const openai = observe(new OpenAI());

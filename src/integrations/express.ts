@@ -5,7 +5,7 @@
  *
  * @example
  * import express from 'express';
- * import { createMiddleware } from '@lelemondev/sdk/express';
+ * import { createMiddleware } from '@lelemon-ai/trace/express';
  *
  * const app = express();
  * app.use(createMiddleware());

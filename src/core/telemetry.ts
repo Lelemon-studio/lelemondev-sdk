@@ -8,7 +8,7 @@
 import type { SDKTelemetry, ServiceConfig } from './types';
 
 // SDK metadata (injected at build time or from package.json)
-const SDK_NAME = '@lelemondev/sdk';
+const SDK_NAME = '@lelemon-ai/trace';
 const SDK_VERSION = '__SDK_VERSION__'; // Replaced by build script or fallback
 const SDK_LANGUAGE = 'nodejs';
 
