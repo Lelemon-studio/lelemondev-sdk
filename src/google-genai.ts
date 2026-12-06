@@ -3,7 +3,7 @@
  *
  * @example
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/google-genai';
+ * import { init, observe, flush } from '@lelemon-ai/trace/google-genai';
  * import { GoogleGenAI } from '@google/genai';
  *
  * init({ apiKey: process.env.LELEMON_API_KEY });
@@ -63,6 +63,6 @@ export function observe<T>(client: T, options?: ObserveOptions): T {
     return gemini.wrap(client, options) as T;
   }
 
-  warn('Client is not a Google GenAI or Gemini model. Use @lelemondev/sdk/google-genai with Google GenAI or Google Generative AI SDK.');
+  warn('Client is not a Google GenAI or Gemini model. Use @lelemon-ai/trace/google-genai with Google GenAI or Google Generative AI SDK.');
   return client;
 }

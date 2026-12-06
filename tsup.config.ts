@@ -35,6 +35,6 @@ export default defineConfig({
   shims: true,
   // Banner for ESM
   banner: {
-    js: '/* @lelemondev/sdk - LLM Observability */',
+    js: '/* @lelemon-ai/trace - LLM Observability */',
   },
 });

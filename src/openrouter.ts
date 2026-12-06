@@ -5,7 +5,7 @@
  *
  * @example
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/openrouter';
+ * import { init, observe, flush } from '@lelemon-ai/trace/openrouter';
  * import OpenAI from 'openai';
  *
  * init({ apiKey: process.env.LELEMON_API_KEY });

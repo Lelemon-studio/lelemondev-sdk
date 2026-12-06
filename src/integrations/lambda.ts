@@ -4,7 +4,7 @@
  * Wraps Lambda handlers to automatically flush traces before the function exits.
  *
  * @example
- * import { withObserve } from '@lelemondev/sdk/lambda';
+ * import { withObserve } from '@lelemon-ai/trace/lambda';
  *
  * export const handler = withObserve(async (event) => {
  *   const openai = observe(new OpenAI());

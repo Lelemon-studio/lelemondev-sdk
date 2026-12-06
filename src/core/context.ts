@@ -9,7 +9,7 @@
  *
  * @example
  * ```typescript
- * import { trace, span } from '@lelemondev/sdk';
+ * import { trace, span } from '@lelemon-ai/trace';
  *
  * await trace({ name: 'sales-agent', input: userMessage }, async () => {
  *   const response = await client.send(new ConverseCommand({...}));
@@ -154,7 +154,7 @@ export interface SpanOptions {
 // ─────────────────────────────────────────────────────────────
 
 // Use a global symbol to ensure single instance across all entry points
-// This fixes the issue where @lelemondev/sdk and @lelemondev/sdk/bedrock
+// This fixes the issue where @lelemon-ai/trace and @lelemon-ai/trace/bedrock
 // would create separate AsyncLocalStorage instances due to bundler splitting
 const TRACE_STORAGE_KEY = Symbol.for('@lelemondev/sdk:traceStorage');
 

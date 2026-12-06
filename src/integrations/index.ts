@@ -6,10 +6,10 @@
  *
  * @example
  * // Recommended: import from specific integration
- * import { withObserve } from '@lelemondev/sdk/next';
+ * import { withObserve } from '@lelemon-ai/trace/next';
  *
  * // Alternative: import from integrations
- * import { next, lambda, express, hono } from '@lelemondev/sdk/integrations';
+ * import { next, lambda, express, hono } from '@lelemon-ai/trace/integrations';
  */
 
 export * as next from './next';

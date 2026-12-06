@@ -3,7 +3,7 @@
  *
  * @example
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/bedrock';
+ * import { init, observe, flush } from '@lelemon-ai/trace/bedrock';
  * import { BedrockRuntimeClient, ConverseCommand } from '@aws-sdk/client-bedrock-runtime';
  *
  * init({ apiKey: process.env.LELEMON_API_KEY });
@@ -45,7 +45,7 @@ export function observe<T>(client: T, options?: ObserveOptions): T {
   }
 
   if (!bedrock.canHandle(client)) {
-    warn('Client is not a Bedrock client. Use @lelemondev/sdk/bedrock only with AWS Bedrock SDK.');
+    warn('Client is not a Bedrock client. Use @lelemon-ai/trace/bedrock only with AWS Bedrock SDK.');
     return client;
   }
 

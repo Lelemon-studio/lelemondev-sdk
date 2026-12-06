@@ -5,7 +5,7 @@
  * Supports Next.js 15+ `after()` and Vercel's `waitUntil()`.
  *
  * @example
- * import { withObserve } from '@lelemondev/sdk/next';
+ * import { withObserve } from '@lelemon-ai/trace/next';
  *
  * export const POST = withObserve(async (req) => {
  *   const openai = observe(new OpenAI());
@@ -118,7 +118,7 @@ export function withObserve<TContext = unknown>(
  *
  * @example
  * import { after } from 'next/server';
- * import { createWrapper } from '@lelemondev/sdk/next';
+ * import { createWrapper } from '@lelemon-ai/trace/next';
  *
  * const withObserve = createWrapper({ after });
  *

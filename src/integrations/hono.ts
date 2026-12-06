@@ -6,7 +6,7 @@
  *
  * @example
  * import { Hono } from 'hono';
- * import { createMiddleware } from '@lelemondev/sdk/hono';
+ * import { createMiddleware } from '@lelemon-ai/trace/hono';
  *
  * const app = new Hono();
  * app.use(createMiddleware());
@@ -66,7 +66,7 @@ export type HonoMiddleware = (c: HonoContext, next: HonoNextFunction) => Promise
  *
  * @example
  * import { Hono } from 'hono';
- * import { createMiddleware } from '@lelemondev/sdk/hono';
+ * import { createMiddleware } from '@lelemon-ai/trace/hono';
  *
  * const app = new Hono();
  *

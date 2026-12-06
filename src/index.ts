@@ -5,27 +5,27 @@
  *
  * @example OpenAI
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/openai';
+ * import { init, observe, flush } from '@lelemon-ai/trace/openai';
  * ```
  *
  * @example Anthropic
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/anthropic';
+ * import { init, observe, flush } from '@lelemon-ai/trace/anthropic';
  * ```
  *
  * @example AWS Bedrock
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/bedrock';
+ * import { init, observe, flush } from '@lelemon-ai/trace/bedrock';
  * ```
  *
  * @example Google Gemini
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/gemini';
+ * import { init, observe, flush } from '@lelemon-ai/trace/gemini';
  * ```
  *
  * @example OpenRouter
  * ```typescript
- * import { init, observe, flush } from '@lelemondev/sdk/openrouter';
+ * import { init, observe, flush } from '@lelemon-ai/trace/openrouter';
  * ```
  */
 
